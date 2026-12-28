@@ -1,0 +1,11 @@
+{
+  "identifier": "com.poc.bridge",
+  "name": "PoC component",
+  "content_type": "SN|Component",
+  "version": "1.0.1",
+  "url": "https://sn-poc-1.pages.dev/comp.html",
+  "download_url": "https://raw.githubusercontent.com/justusn2000-cyber/sn-poc-manifest/main/package.json",
+  "latest_url": "https://raw.githubusercontent.com/justusn2000-cyber/sn-poc-manifest/main/package.json",
+  "extension_type": "component",
+  "description": "PoC component for responsible disclosure report"
+}
