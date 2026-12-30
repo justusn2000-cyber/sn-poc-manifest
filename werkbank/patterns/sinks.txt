@@ -1,0 +1,10 @@
+# LABEL<TAB>regex — nach jeder Lektion ergänzen!
+TOKEN-EXFIL	postMessage\([^)]*["'`]*["'`]
+OPEN-REDIRECT	(location\.(href|replace|assign)\s*=\s*[^;]*(location\.search|query|param|redirect))
+URL-PARAM-INTO-DOM	innerHTML\s*[+]?=
+EVAL	eval\(
+NEW-FUNCTION	new Function\(
+STATE-PARSE	JSON\.parse\([^)]*(state|location)
+STATE-RAW	[\?\&](state|return_to|redirect_uri)=
+LOCALSTORAGE-TOKEN	localStorage\.setItem\(['"][^'"]*(token|auth|session)
+ATOB-CHAIN	atob\(

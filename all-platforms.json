@@ -1,0 +1,2137 @@
+[
+ {
+  "program": "1Password Bug Bounty Program",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 30000,
+   "currency": "USD"
+  },
+  "hosts": [
+   "events.1password.com"
+  ]
+ },
+ {
+  "program": "Aikido Security: Bug Bounty Program",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 8000,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "app.aikido.dev"
+  ]
+ },
+ {
+  "program": "Algemeen Dagblad",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 2200,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "myaccount.ad.nl",
+   "www.ad.nl"
+  ]
+ },
+ {
+  "program": "Arbonia VDP program",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "dietuer.arbonia.com",
+   "invado.pl",
+   "pruem-digital.de",
+   "garant.de",
+   "joro.de",
+   "rwdschlatter.ch",
+   "tuer.de",
+   "tuerenhandbuch.garant.de"
+  ]
+ },
+ {
+  "program": "Aspira VDP",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "USD"
+  },
+  "hosts": [
+   "vtstateparks-visit.com",
+   "albertarelm.com",
+   "peiprovincialparks.ca",
+   "parks.saskatchewan.ca",
+   "saskatchewanhal.ca",
+   "larimercamping.com",
+   "shop.albertaparks.ca",
+   "campitks.com",
+   "campitks.gov",
+   "utahdraws.com",
+   "licenses.wildlife.ca.gov",
+   "app.fireflyreservations.com"
+  ]
+ },
+ {
+  "program": "Atolls Vulnerability Disclosure Program (VDP)",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "shoop.de",
+   "radins.com",
+   "promodescuentos.com",
+   "preisjaeger.at",
+   "pepperdeals.se",
+   "pepperdeals.com",
+   "pepperbonus.com",
+   "pepper.pl",
+   "pepper.it",
+   "pepper.com",
+   "kortingscode.nl",
+   "dealabs.com"
+  ]
+ },
+ {
+  "program": "Axel Springer National Media & Tech",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 2500,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "newsos.com",
+   "politico.eu",
+   "adtechnology.axelspringer.com",
+   "bild.de",
+   "welt.de",
+   "epaper.welt.de",
+   "cancellation.prod.ps.welt.de",
+   "digital.welt.de",
+   "signin.auth.welt.de",
+   "m.bild.de",
+   "go.welt.de",
+   "meinkonto.bild.de"
+  ]
+ },
+ {
+  "program": "BMW Group",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 6000,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "www.bmw-motorrad.de",
+   "www.bmw.de",
+   "www.mini.de",
+   "configure.bmw.de",
+   "configure.mini.de",
+   "konfigurator.bmw-motorrad.de"
+  ]
+ },
+ {
+  "program": "BMW Group Automotive",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 15000,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "de.bmw.connected.mobile20.row"
+  ]
+ },
+ {
+  "program": "Bitvavo VDP",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "com.bitvavo.android",
+   "api.bitvavo.com",
+   "bitvavo.com"
+  ]
+ },
+ {
+  "program": "Bpost",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "www.bpost2.be",
+   "imove.bpost.cloud",
+   "be.bpost.mobilecard",
+   "be.bpost.mybpost",
+   "career.bpost.be",
+   "dmm.bpost.be",
+   "eshop.bpost.be",
+   "maxiresponse.bpost.be",
+   "my.bpost.be",
+   "procuration.bpost.be",
+   "quickstamp-gb.bpost.be",
+   "register.bpost.be"
+  ]
+ },
+ {
+  "program": "Business Insider",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "markets.businessinsider.com",
+   "image.businessinsider.com",
+   "image.insider.com",
+   "i.insider.com",
+   "businessinsider.com",
+   "insider.com",
+   "www.businessinsider.com",
+   "www.insider.com"
+  ]
+ },
+ {
+  "program": "CM.com",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 2500,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "login.cm.com",
+   "api.cm.com",
+   "api.cmtelecom.com",
+   "cm.com",
+   "appmiral.com",
+   "building-blocks.com",
+   "cmcom.atlassian.net",
+   "github.com",
+   "www.cm.com",
+   "com.cm.cashregister",
+   "com.ticketflow.ticketscanner",
+   "demo.globalticket.com"
+  ]
+ },
+ {
+  "program": "Canada Post - Responsible Disclosure Program",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "com.canadapost.android"
+  ]
+ },
+ {
+  "program": "Capital.com",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 15000,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "payment.backend-capital.com",
+   "capital.com",
+   "com.capital.trading",
+   "open-api.capital.com",
+   "aff.capital.com",
+   "go.capital.com",
+   "register.capital.com",
+   "careers.capital.com"
+  ]
+ },
+ {
+  "program": "Citymesh Responsible Vulnerability Disclosure Program",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "livechat.citymesh.com",
+   "auth.citymesh.com",
+   "extra.citymesh.com",
+   "fleet.citymeshconnect.com",
+   "my.citymesh.com",
+   "cabmanager.citymesh.com",
+   "dialhome.ncentric.be",
+   "auth.wifilab.be",
+   "extra.edpnet.net",
+   "api-gateway.citymesh.com",
+   "cc.safety-drones.com"
+  ]
+ },
+ {
+  "program": "Cross Border Fines",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "justonweb.be"
+  ]
+ },
+ {
+  "program": "De Morgen",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 2200,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "myaccount.demorgen.be",
+   "www.demorgen.be"
+  ]
+ },
+ {
+  "program": "Delen Private Bank",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 15000,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "api.digital.delen.be",
+   "api.digital.delen.lu",
+   "app.delen.be",
+   "app.delen.ch",
+   "app.delen.lu",
+   "auth.digital.delen.be",
+   "auth.digital.delen.lu",
+   "be.delen.digital",
+   "login.delen.be",
+   "login.delen.ch",
+   "login.delen.lu",
+   "login.oyens.com"
+  ]
+ },
+ {
+  "program": "Donorbox Vulnerability Disclosure Project",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "USD"
+  },
+  "hosts": [
+   "donorbox.org"
+  ]
+ },
+ {
+  "program": "Driessen Vulnerability Disclosure Program",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "www.driessen.nl"
+  ]
+ },
+ {
+  "program": "Dropbox Bug Bounty",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 10000,
+   "currency": "USD"
+  },
+  "hosts": [
+   "api.dropbox.com",
+   "sign.dropbox.com",
+   "com.dropbox.android",
+   "docsend.com",
+   "dropbox.com",
+   "com.dropbox.dash",
+   "dash.ai",
+   "dash.dropbox.com"
+  ]
+ },
+ {
+  "program": "Dstny",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 190,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "docs.google.com"
+  ]
+ },
+ {
+  "program": "Dutch Lottery VDP",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "www.staatsloterij.nederlandseloterij.nl",
+   "www.krasloten.nederlandseloterij.nl",
+   "www.eurojackpot.nederlandseloterij.nl",
+   "www.luckyday.nederlandseloterij.nl",
+   "www.lotto.nederlandseloterij.nl",
+   "www.miljoenenspel.nederlandseloterij.nl",
+   "www.nederlandseloterij.nl",
+   "www.toto.nl"
+  ]
+ },
+ {
+  "program": "EURid",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 1500,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "my.eurid.eu"
+  ]
+ },
+ {
+  "program": "European Space Agency (ESA) VDP",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "datalabs.esa.int",
+   "euclid.dataspace.esa.int",
+   "chs.cosmos.esa.int",
+   "science.esa.int",
+   "cosmos.esa.int",
+   "activities.esa.int",
+   "astronauts.esa.int",
+   "avamposto42.esa.int",
+   "blogs.esa.int",
+   "bluedocs.esa.int",
+   "bookdiscoveresalive-acc.esa.int",
+   "bookdiscoveresalive.esa.int"
+  ]
+ },
+ {
+  "program": "Exact Vulnerability Disclosure Program",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "www.itscope.com",
+   "www.itscope.de",
+   "www.gripp.com",
+   "www.fiscaalgemak.nl",
+   "www.bouw7.nl",
+   "www.horeko.com",
+   "www.weclapp.com",
+   "www.exact.com"
+  ]
+ },
+ {
+  "program": "Exoscale Bug Bounty",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 5000,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "portal.exoscale.com",
+   "www.exoscale.com",
+   "community.exoscale.com"
+  ]
+ },
+ {
+  "program": "Fluvius",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 5500,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "over.fluvius.be",
+   "www.fluvius.be",
+   "www-a.fluvius.be"
+  ]
+ },
+ {
+  "program": "Grafana Labs - Vulnerability Disclosure Program (VDP)",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "USD"
+  },
+  "hosts": [
+   "github.com"
+  ]
+ },
+ {
+  "program": "HRS Group VDP",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "www.hrs.com"
+  ]
+ },
+ {
+  "program": "Here Technologies",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 2000,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "registry.service.api.platform.here.com",
+   "search.hereapi.com",
+   "transit.hereapi.com",
+   "vector.hereapi.com",
+   "mobilitygraph.hereapi.com",
+   "account.api.here.com",
+   "account.here.com",
+   "listing.here.com",
+   "mapcreator.here.com",
+   "xyz.api.here.com",
+   "api.naksha.here.com",
+   "interactive.data.api.platform.here.com"
+  ]
+ },
+ {
+  "program": "Het Laatste Nieuws",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 2200,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "hln.be",
+   "myaccount.hln.be",
+   "www.hln.be"
+  ]
+ },
+ {
+  "program": "Het Parool",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 2200,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "myaccount.parool.nl",
+   "shop.parool.nl",
+   "www.parool.nl"
+  ]
+ },
+ {
+  "program": "Hex Vulnerability Disclosure Program",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "USD"
+  },
+  "hosts": [
+   "app.hex.tech",
+   "hex.tech",
+   "bugbounty.hex.tech"
+  ]
+ },
+ {
+  "program": "Housing Application (huisvestingsapp) Bug Bounty Program",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 2000,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "www.kuleuven.be"
+  ]
+ },
+ {
+  "program": "Humo",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 2200,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "humo.be",
+   "myaccount.humo.be",
+   "www.humo.be"
+  ]
+ },
+ {
+  "program": "ICI PARIS XL",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 8500,
+   "currency": "USD"
+  },
+  "hosts": [
+   "www.iciparisxl.nl",
+   "www.iciparisxl.be",
+   "www.iciparisxl.lu",
+   "app.iciparisxl.be",
+   "app.iciparisxl.lu",
+   "app.iciparisxl.nl",
+   "media.iciparisxl.lu",
+   "media.iciparisxl.nl",
+   "media.iciparisxl.be",
+   "api.iciparisxl.lu",
+   "api.iciparisxl.nl",
+   "api.iciparisxl.be"
+  ]
+ },
+ {
+  "program": "Intergamma",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 5500,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "www.gamma.nl",
+   "www.gamma.be",
+   "www.karwei.nl",
+   "kassa.gamma.nl",
+   "kassa.gamma.be",
+   "kassa.karwei.nl",
+   "mijn.gamma.nl",
+   "mijn.gamma.be",
+   "mijn.karwei.nl",
+   "nl.gamma.app.android",
+   "be.gamma.app.android",
+   "nl.karwei.app.android"
+  ]
+ },
+ {
+  "program": "Ivo: AI VDP",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "USD"
+  },
+  "hosts": [
+   "app.ivo.ai"
+  ]
+ },
+ {
+  "program": "KU Leuven Vulnerability Disclosure Program (VDP)",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "www.kuleuven.be"
+  ]
+ },
+ {
+  "program": "KiloCode Vulnerability Disclosure Program",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "USD"
+  },
+  "hosts": [
+   "github.com"
+  ]
+ },
+ {
+  "program": "Kruidvat",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 8500,
+   "currency": "USD"
+  },
+  "hosts": [
+   "www.kruidvat.nl",
+   "www.kruidvat.be",
+   "api.kruidvat.nl",
+   "api.kruidvat.be",
+   "app.kruidvat.nl",
+   "app.kruidvat.be",
+   "media.kruidvat.nl",
+   "media.kruidvat.be",
+   "www.kruidvatkids.nl",
+   "speelgoedfolder.kruidvat.nl",
+   "depliantdejouets.kruidvat.be",
+   "folder.kruidvat.be"
+  ]
+ },
+ {
+  "program": "Liferay VDP",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "USD"
+  },
+  "hosts": [
+   "www.liferay.com",
+   "liferay.dev",
+   "learn.liferay.com",
+   "support.liferay.com",
+   "marketplace.liferay.com",
+   "console.liferay.cloud"
+  ]
+ },
+ {
+  "program": "Lightspark Public Bug Bounty",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 5000,
+   "currency": "USD"
+  },
+  "hosts": [
+   "app.uma.money",
+   "link.uma.me",
+   "api.lightspark.com",
+   "app.lightspark.com",
+   "9b10d44d-1499-4a2f-86bc-fda178acdfdc.striga.com",
+   "sandbox.striga.com",
+   "www.sandbox.striga.com",
+   "hooks.striga.com",
+   "tfr-sandbox.striga.com",
+   "www.vault.striga.eu",
+   "github.com"
+  ]
+ },
+ {
+  "program": "Marionnaud",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 8500,
+   "currency": "USD"
+  },
+  "hosts": [
+   "www.marionnaud.fr",
+   "app.marionnaud.fr",
+   "media.marionnaud.fr",
+   "api.marionnaud.fr",
+   "ecom-data.marionnaud.fr",
+   "jeux-concours.marionnaud.fr",
+   "bdes-api.marionnaud.fr",
+   "bdese.marionnaud.fr",
+   "www.marionnaud.at",
+   "app.marionnaud.at",
+   "api.marionnaud.at",
+   "media.marionnaud.at"
+  ]
+ },
+ {
+  "program": "Mateco VDP",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "mytvhequipment.com",
+   "mymateco.pl",
+   "mymateco.nl",
+   "mymateco.mx",
+   "mymateco.lu",
+   "mymateco.hu",
+   "mymateco.cz",
+   "mymateco.de",
+   "myassetplanner.tvhequipment.com",
+   "myassetplanner.tvh.com",
+   "myassetplanner.qone.mateco.eu",
+   "myassetplanner.mateco.eu"
+  ]
+ },
+ {
+  "program": "Mobile Vikings",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 5000,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "mobilevikings.be",
+   "api.unleashed.be",
+   "uwa.mobilevikings.be",
+   "auth.mobilevikings.be",
+   "jimmobile.be",
+   "vpn.mobilevikings.be",
+   "mgm.mobilevikings.be",
+   "vikingco.be",
+   "vikingdeals.be",
+   "vikinglab.be",
+   "forms.mobilevikings.be"
+  ]
+ },
+ {
+  "program": "Monzo Public Bug Bounty Program",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 12500,
+   "currency": "GBP"
+  },
+  "hosts": [
+   "co.uk.getmondo",
+   "www.monzo.com",
+   "monzo.com"
+  ]
+ },
+ {
+  "program": "Nexo",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 4800,
+   "currency": "USD"
+  },
+  "hosts": [
+   "platform.nexo.com",
+   "nexo.com"
+  ]
+ },
+ {
+  "program": "Nexuzhealth Web PACS",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 1000,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "idp-url.nexuzhealth.be",
+   "idp-contact.nexuzhealth.be",
+   "media.nexuzhealth.be"
+  ]
+ },
+ {
+  "program": "Online enrollment for students Bug Bounty Program",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 2000,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "associatie.kuleuven.be",
+   "webwsp.aps.kuleuven.be"
+  ]
+ },
+ {
+  "program": "Orbia Responsible Disclosure",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "USD"
+  },
+  "hosts": [
+   "com.instalsoft.wavinsmartinstalsystem",
+   "com.wavin.sentio"
+  ]
+ },
+ {
+  "program": "Port of Antwerp-Bruges",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 4500,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "login-test.portofantwerpbruges.com",
+   "api-accpt.portofantwerp.com",
+   "api-accpt.portofantwerpbruges.com",
+   "api.portofantwerp.com",
+   "api.portofantwerpbruges.com",
+   "apps-accpt.portofantwerp.com",
+   "apps-accpt.portofantwerpbruges.com",
+   "apps.portofantwerp.com",
+   "apps.portofantwerpbruges.com",
+   "digitalspecs.portofantwerpbruges.com",
+   "login-accpt.portofantwerpbruges.com",
+   "maximo-accpt.portofantwerp.com"
+  ]
+ },
+ {
+  "program": "Posten Bring Responsible Disclosure",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "github.com"
+  ]
+ },
+ {
+  "program": "Posti Bug Bounty ",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 2000,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "rebl-ai-webchat-postikuori.azurewebsites.net",
+   "api.postikuori.posti.fi",
+   "cms.postikuori.posti.fi",
+   "admin.postikuori.posti.fi",
+   "iamapp.postikuori.posti.fi",
+   "iam.postikuori.posti.fi",
+   "etavarasto.posti.fi",
+   "postikuori.posti.fi",
+   "logout.id.posti.fi",
+   "mfa.posti.fi",
+   "id.posti.fi",
+   "orgadmin-ext.prd.account.posticloud.fi"
+  ]
+ },
+ {
+  "program": "Proof.com VDP",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "USD"
+  },
+  "hosts": [
+   "verify.proof.com",
+   "api.proof.com",
+   "app.proof.com"
+  ]
+ },
+ {
+  "program": "Qualified Responsible Disclosure Program",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "USD"
+  },
+  "hosts": [
+   "app.qualified-dev.com",
+   "www.qualified.com",
+   "api.qualified.com"
+  ]
+ },
+ {
+  "program": "RGF BE - VDP",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "uat-www.startpeople.be",
+   "uat-www.brightplus.be",
+   "uat-www.career.be",
+   "uat-www.entrili.com",
+   "uat-www.unique.be",
+   "uat-www.uniqueselect.be",
+   "uat-www.usgprofessionals.be"
+  ]
+ },
+ {
+  "program": "RIPE NCC",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 2000,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "access.ripe.net",
+   "github.com",
+   "lirportal.ripe.net"
+  ]
+ },
+ {
+  "program": "Red Bull",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "gist.github.com"
+  ]
+ },
+ {
+  "program": "Rivian Bug Bounty",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 5000,
+   "currency": "USD"
+  },
+  "hosts": [
+   "business.rivian.com",
+   "rivian.com",
+   "basecamp.rivian.com"
+  ]
+ },
+ {
+  "program": "Rivian Vulnerability Disclosure Program",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "USD"
+  },
+  "hosts": [
+   "rivian.com",
+   "business.rivian.com",
+   "basecamp.rivian.com"
+  ]
+ },
+ {
+  "program": "SBB - Swiss Federal Railways",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 6666,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "www.sbb.ch",
+   "www.elvetino.ch",
+   "www.sbbcargo.com",
+   "www.transsicura.ch"
+  ]
+ },
+ {
+  "program": "Social Deal",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 1000,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "www.socialdeal.nl",
+   "partner.socialdeal.nl",
+   "partner.socialdeal.de",
+   "affiliate.socialdeal.nl",
+   "app.nl.socialdeal",
+   "socialdeal.nl",
+   "www.spontaan.nl",
+   "www.whynot.com"
+  ]
+ },
+ {
+  "program": "Spacelift VDP",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "USD"
+  },
+  "hosts": [
+   "app.spacelift.dev",
+   "spacelift.dev"
+  ]
+ },
+ {
+  "program": "Speakap Responsible Disclosure",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "nl.speakap.speakap"
+  ]
+ },
+ {
+  "program": "Superdrug",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 8500,
+   "currency": "USD"
+  },
+  "hosts": [
+   "www.superdrug.com",
+   "api.superdrug.com",
+   "media.superdrug.com",
+   "app.superdrug.com",
+   "campaign.superdrug.com",
+   "community.superdrug.com",
+   "ecom-data.superdrug.com",
+   "videogp-api.superdrug.com",
+   "healthclinics.superdrug.com",
+   "innovation.superdrug.com",
+   "onlinedoctor.superdrug.com",
+   "onlinepharmacy.superdrug.com"
+  ]
+ },
+ {
+  "program": "The Perfume Shop",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 8500,
+   "currency": "USD"
+  },
+  "hosts": [
+   "www.theperfumeshop.com",
+   "app.theperfumeshop.com",
+   "api.theperfumeshop.com",
+   "media.theperfumeshop.com",
+   "campaign.theperfumeshop.com",
+   "campaigns.theperfumeshop.com",
+   "ecom-data.theperfumeshop.com"
+  ]
+ },
+ {
+  "program": "The Telegraph VDP",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "telegraphmediagroup.com",
+   "secure.telegraph.co.uk"
+  ]
+ },
+ {
+  "program": "Tomorrowland",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 2500,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "cas.tomorrowland.com",
+   "belgium.tomorrowland.com",
+   "brasil.tomorrowland.com",
+   "com.tomorrowland.oneworldradio",
+   "globaljourney.tomorrowland.com",
+   "my.tomorrowland.com",
+   "sp1y1tpaf1.execute-api.eu-west-1.amazonaws.com",
+   "tlbe.prod.tomorrowland.com",
+   "tlbr.prod.tomorrowland.com",
+   "tlfr.prod.tomorrowland.com",
+   "winter.tomorrowland.com",
+   "winterpackages.tomorrowland.com"
+  ]
+ },
+ {
+  "program": "Torfs",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 6500,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "winkels.torfs.be",
+   "www.schoenentorfs.be",
+   "www.schoenentorfs.nl",
+   "www.torfs.be",
+   "www.torfs.nl",
+   "www.samenfittorfs.be"
+  ]
+ },
+ {
+  "program": "Trouw",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 2200,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "myaccount.trouw.nl",
+   "www.trouw.nl"
+  ]
+ },
+ {
+  "program": "TrueLayer VDP",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "checkout-playground.zimpler.com",
+   "devdocs.zimpler.com",
+   "identify.zimpler.com",
+   "okta-oauth2.zimpler.com",
+   "swish-playground.zimpler.com",
+   "zimpler-merchant.zimpler.com"
+  ]
+ },
+ {
+  "program": "VDP",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "www.showpad.com"
+  ]
+ },
+ {
+  "program": "VTM GO",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 2200,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "myaccount.vtm.be",
+   "vtm.be",
+   "vtmgo.be"
+  ]
+ },
+ {
+  "program": "Vlerick Business School",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "my.vlerick.com",
+   "viper.uat.vlerick.com",
+   "www-tst.vlerick.com"
+  ]
+ },
+ {
+  "program": "WP Engine VDP",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "app.getflywheel.com",
+   "getflywheel.com",
+   "nitropack.io",
+   "my.wpengine.com",
+   "spressforumstg.wpengine.com",
+   "studiopress.blog",
+   "wpengine.com"
+  ]
+ },
+ {
+  "program": "Water-Link",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 5000,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "desktop.water-link.be",
+   "pit.water-link.be",
+   "indussiibis.water-link.be",
+   "water-link-jaarverslag.be",
+   "aquawardsspatial.water-link.be",
+   "aquawardsoperate.water-link.be",
+   "waterkracht-levering.be",
+   "induss.eu",
+   "rio-link.be",
+   "water-kracht-levering.eu",
+   "adelta.be",
+   "waterkracht-levering.eu"
+  ]
+ },
+ {
+  "program": "Water-Link VDP",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "water-link-jaarverslag.be"
+  ]
+ },
+ {
+  "program": "Watsons",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 8500,
+   "currency": "USD"
+  },
+  "hosts": [
+   "www.watsons.com.hk",
+   "www10.watsons.com.hk",
+   "api.watsons.com.hk",
+   "medias.watsons.com.hk",
+   "www.watsons.co.th",
+   "www10.watsons.co.th",
+   "www20.watsons.co.th",
+   "api.watsons.co.th",
+   "community.watsons.co.th",
+   "medias.watsons.co.th",
+   "www.watsons.com.tw",
+   "www10.watsons.com.tw"
+  ]
+ },
+ {
+  "program": "Zabka Group Vulnerability Disclosure Program",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "delio.com.pl",
+   "dietly.pl",
+   "jush.pl",
+   "lite.tech",
+   "maczfit.pl",
+   "masterlifecrm.com",
+   "zabka.pl",
+   "zabkagroup.com"
+  ]
+ },
+ {
+  "program": "e-tracker",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 0,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "etracker.bpost.cloud"
+  ]
+ },
+ {
+  "program": "eHealth Hub VZN KUL",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 2000,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "hub.vznkul.be",
+   "hubacc.vznkul.be"
+  ]
+ },
+ {
+  "program": "intigriti",
+  "platform": "intigriti",
+  "max_bounty": {
+   "value": 13337,
+   "currency": "EUR"
+  },
+  "hosts": [
+   "www.intigriti.com",
+   "vpn.intigriti.rocks",
+   "metabase.pwn.intigriti.rocks"
+  ]
+ },
+ {
+  "program": "3DS OUTSCALE",
+  "platform": "yeswehack",
+  "max_bounty": 5000,
+  "hosts": [
+   "cockpit-eu-west-2.outscale.com",
+   "fcu.eu-west-2.outscale.com",
+   "lbu.eu-west-2.outscale.com",
+   "oos.eu-west-2.outscale.com",
+   "eim.eu-west-2.outscale.com",
+   "directlink.eu-west-2.outscale.com"
+  ]
+ },
+ {
+  "program": "ATG Public Bug Bounty Program",
+  "platform": "yeswehack",
+  "max_bounty": 4000,
+  "hosts": [
+   "www.atg.se",
+   "api.atg.se",
+   "iam.atg.se"
+  ]
+ },
+ {
+  "program": "BookBeat",
+  "platform": "yeswehack",
+  "max_bounty": 2000,
+  "hosts": [
+   "www.bookbeat.com",
+   "api.bookbeat.com",
+   "search-api.bookbeat.com",
+   "edge.bookbeat.com"
+  ]
+ },
+ {
+  "program": "BoursoBank Bug Bounty Program",
+  "platform": "yeswehack",
+  "max_bounty": 3000,
+  "hosts": [
+   "api.boursobank.com",
+   "clients.boursobank.com",
+   "tradingboard.boursobank.com",
+   "www.boursobank.com"
+  ]
+ },
+ {
+  "program": "Bug Bounty Program - BlaBlaCar",
+  "platform": "yeswehack",
+  "max_bounty": 3000,
+  "hosts": [
+   "itunes.apple.com"
+  ]
+ },
+ {
+  "program": "CyberGhost - Bug Bounty Program",
+  "platform": "yeswehack",
+  "max_bounty": 1250,
+  "hosts": [
+   "cyberghost.com",
+   "cyberghost.app",
+   "api.cyberghostvpn.com",
+   "www.cyberghostvpn.com"
+  ]
+ },
+ {
+  "program": "Cybermalveillance.gouv.fr  - sensibilization, prevention and support in terms of cybersecurity",
+  "platform": "yeswehack",
+  "max_bounty": 2000,
+  "hosts": [
+   "pprd.cybermalveillance.gouv.fr"
+  ]
+ },
+ {
+  "program": "DANA Bug Bounty Program",
+  "platform": "yeswehack",
+  "max_bounty": 3000,
+  "hosts": [
+   "m.dana.id",
+   "mgs-gw.m.dana.id"
+  ]
+ },
+ {
+  "program": "DataDome Bot Bounty",
+  "platform": "yeswehack",
+  "max_bounty": 1000,
+  "hosts": [
+   "bounty-nodejs.datashield.co",
+   "bounty-fastly.datashield.co",
+   "bounty-nginx.datashield.co",
+   "js.datadome.co",
+   "api-js.datadome.co"
+  ]
+ },
+ {
+  "program": "DataDome Bug Bounty",
+  "platform": "yeswehack",
+  "max_bounty": 3000,
+  "hosts": [
+   "app.datadome.co",
+   "api-app.datadome.co",
+   "customer-api.datadome.co",
+   "api.datadome.co",
+   "api-js.datadome.co",
+   "auth.datadome.co",
+   "datadome.co"
+  ]
+ },
+ {
+  "program": "Dossier Medical Partag\u00e9 Bug Bounty Program",
+  "platform": "yeswehack",
+  "max_bounty": 2000,
+  "hosts": [
+   "www.dmp.fr",
+   "www.dmp.gouv.fr",
+   "api.dmp.gouv.fr",
+   "auth.dmp.gouv.fr",
+   "wps-cps.dmp.gouv.fr",
+   "wps-cps.cv.dmp.gouv.fr",
+   "web-mh.dmp.gouv.fr",
+   "lps.dmp.gouv.fr",
+   "lps2.dmp.gouv.fr",
+   "sip2.dmp.gouv.fr"
+  ]
+ },
+ {
+  "program": "ExpressVPN - Bug Bounty Program",
+  "platform": "yeswehack",
+  "max_bounty": 2500,
+  "hosts": [
+   "app.expressmailguard.com",
+   "expressvpn.jobs",
+   "xv-cp.apis-staging.xvtest.net",
+   "cp.expressapisv2.net",
+   "api.expressvpn.com",
+   "api.enc.kape.com",
+   "api.dbs.kape.com",
+   "api.dts.kape.com",
+   "api.blts.kape.com",
+   "api.pcrs.kape.com",
+   "api.jwks.kape.com",
+   "it.xvservice.net"
+  ]
+ },
+ {
+  "program": "Ezviz - Bug Bounty Program",
+  "platform": "yeswehack",
+  "max_bounty": 1000,
+  "hosts": [
+   "api.ezvizlife.com",
+   "open.ys7.com",
+   "www.ezviz.com"
+  ]
+ },
+ {
+  "program": "FDJ United (Online Betting and Gaming) - Bug Bounty program",
+  "platform": "yeswehack",
+  "max_bounty": 15000,
+  "hosts": [
+   "fi.unibet.com",
+   "fi.mariacasino.com",
+   "int.32red.com",
+   "www.bingo.com",
+   "payment.bingo.com",
+   "www.ottokasino.com",
+   "en.ottokasino.com",
+   "payment.ottokasino.com",
+   "www.ottocasino.se",
+   "payment.ottocasino.se",
+   "www.kolikkopelit.com",
+   "en.kolikkopelit.com"
+  ]
+ },
+ {
+  "program": "HARMAN International - Web Applications",
+  "platform": "yeswehack",
+  "max_bounty": 2500,
+  "hosts": [
+   "www.jbl.com",
+   "www.lexicon.com",
+   "www.harmanaudio.com",
+   "www.harmankardon.com",
+   "www.akg.com",
+   "us.marklevinson.com",
+   "www.jbl.at",
+   "www.harmanaudio.at",
+   "www.harmankardon.at",
+   "be.jbl.com",
+   "be.harmanaudio.com",
+   "www.harmankardon.be"
+  ]
+ },
+ {
+  "program": "Harman International Lifestyle Products & Services",
+  "platform": "yeswehack",
+  "max_bounty": 4000,
+  "hosts": [
+   "events.onecloud.harman.com",
+   "ota.onecloud.harman.com",
+   "apis.onecloud.harman.com",
+   "edgeapis.onecloud.harman.com",
+   "tms.onecloud.harman.com",
+   "quantum-events.onecloud.harman.com",
+   "bluetooth-events.onecloud.harman.com"
+  ]
+ },
+ {
+  "program": "IMOU Public Bug Bounty Program",
+  "platform": "yeswehack",
+  "max_bounty": 1200,
+  "hosts": [
+   "app.easy4ipcloud.com",
+   "partnerapi.imoulife.com",
+   "www.imou.com",
+   "glow.imoulife.com",
+   "hg.easy4ipcloud.com"
+  ]
+ },
+ {
+  "program": "Infomaniak Bug Bounty program",
+  "platform": "yeswehack",
+  "max_bounty": 7000,
+  "hosts": [
+   "login.infomaniak.com",
+   "manager.infomaniak.com",
+   "shop.infomaniak.com",
+   "ksuite.infomaniak.com",
+   "www.infomaniak.com",
+   "api.infomaniak.com",
+   "calendar.infomaniak.com",
+   "chk.infomaniak.com",
+   "contacts.infomaniak.com",
+   "etickets.infomaniak.com",
+   "kmeet.infomaniak.com",
+   "kpaste.infomaniak.com"
+  ]
+ },
+ {
+  "program": "Maya - Public Bug Bounty Program",
+  "platform": "yeswehack",
+  "max_bounty": 5000,
+  "hosts": [
+   "appgallery.huawei.com",
+   "api.paymaya.com",
+   "pg.paymaya.com",
+   "payoutapi.maya.ph",
+   "op.paymaya.com",
+   "connect.paymaya.com",
+   "paymayabiller-prod.paymaya.com"
+  ]
+ },
+ {
+  "program": "MediaMarktSaturn Bug Bounty Program",
+  "platform": "yeswehack",
+  "max_bounty": 4000,
+  "hosts": [
+   "www.mediamarkt.de",
+   "www.saturn.de",
+   "www.mediamarkt.com.tr",
+   "www.mediaworld.it",
+   "www.mediamarkt.pl",
+   "www.mediamarkt.ch",
+   "www.mediamarkt.es",
+   "www.mediamarkt.nl",
+   "www.mediamarkt.be",
+   "www.mediamarkt.hu",
+   "www.mediamarkt.at"
+  ]
+ },
+ {
+  "program": "Mon Espace Sant\u00e9 (MES)",
+  "platform": "yeswehack",
+  "max_bounty": 8000,
+  "hosts": [
+   "www.monespacesante.fr",
+   "admincms.monespacesante.fr",
+   "adminstore.monespacesante.fr",
+   "api.monespacesante.fr",
+   "auth.monespacesante.fr",
+   "cms.monespacesante.fr",
+   "editeur.api.monespacesante.fr",
+   "editeurs.monespacesante.fr",
+   "knowage.monespacesante.fr",
+   "support.monespacesante.fr",
+   "api.editeur.preprod.monespacesante.fr",
+   "api.preprod.monespacesante.fr"
+  ]
+ },
+ {
+  "program": "Moneybox Bug Bounty",
+  "platform": "yeswehack",
+  "max_bounty": 2000,
+  "hosts": [
+   "api.moneyboxapp.com",
+   "admin.moneyboxapp.org",
+   "admin-roundups.moneyboxapp.org",
+   "sycamore.moneyboxapp.org"
+  ]
+ },
+ {
+  "program": "OVHcloud",
+  "platform": "yeswehack",
+  "max_bounty": 12500,
+  "hosts": [
+   "api.ovh.com",
+   "www.ovh.com"
+  ]
+ },
+ {
+  "program": "OneDoc",
+  "platform": "yeswehack",
+  "max_bounty": 5000,
+  "hosts": [
+   "www.onedoc.ch",
+   "pro.onedoc.ch",
+   "api.onedoc.ch",
+   "telehealth.onedoc.ch"
+  ]
+ },
+ {
+  "program": "Ooredoo QPSC - Customer Portal Bug Bounty Program",
+  "platform": "yeswehack",
+  "max_bounty": 1500,
+  "hosts": [
+   "www.ooredoo.qa",
+   "mobile.ooredoo.qa",
+   "selfcare.ooredoo.qa"
+  ]
+ },
+ {
+  "program": "Paddle.com Public Bug Bounty Program",
+  "platform": "yeswehack",
+  "max_bounty": 5000,
+  "hosts": [
+   "vendors.paddle.com",
+   "sandbox-vendors.paddle.com",
+   "api.paddle.com",
+   "sandbox-api.paddle.com",
+   "sandbox-checkout-service.paddle.com",
+   "sandbox-buy.paddle.com",
+   "paddle.net",
+   "customer-portal.paddle.com",
+   "login.paddle.com",
+   "sandbox-login.paddle.com",
+   "www.paddle.com",
+   "developer.paddle.com"
+  ]
+ },
+ {
+  "program": "Pine Labs Bug Bounty Program",
+  "platform": "yeswehack",
+  "max_bounty": 1000,
+  "hosts": [
+   "billingserver.pinelabs.com",
+   "dashboard.pluralonline.com",
+   "lounge.pinelabs.com",
+   "pinepgconsole.in",
+   "analytics.pinelabs.com",
+   "myplutus.pinelabs.my",
+   "trm.pinepaymentsolutions.com",
+   "trm.pinelabs.ae",
+   "www.letspaylater.ph",
+   "credit.pinelabs.com",
+   "emistores.pinelabs.com",
+   "www.pinelabs.com"
+  ]
+ },
+ {
+  "program": "Private Internet Access - Bug Bounty Program",
+  "platform": "yeswehack",
+  "max_bounty": 1250,
+  "hosts": [
+   "api.privateinternetaccess.com",
+   "privateinternetaccess.com",
+   "www.privateinternetaccess.com"
+  ]
+ },
+ {
+  "program": "Programme de prime aux bogues du Gouvernement du Qu\u00e9bec",
+  "platform": "yeswehack",
+  "max_bounty": 2000,
+  "hosts": [
+   "auth-ywh.it.authentification.si.gouv.qc.ca"
+  ]
+ },
+ {
+  "program": "Sant\u00e9 Publique France Bug Bounty Program",
+  "platform": "yeswehack",
+  "max_bounty": 1500,
+  "hosts": [
+   "www.onsexprime.fr",
+   "www.1000-premiers-jours.fr",
+   "mangerbouger.fr",
+   "sso.mangerbouger.fr",
+   "vaccination-info-service.fr",
+   "professionnels.vaccination-info-service.fr",
+   "www.vivre-avec-la-chaleur.fr",
+   "www.tabac-info-service.fr"
+  ]
+ },
+ {
+  "program": "Swapcard",
+  "platform": "yeswehack",
+  "max_bounty": 2000,
+  "hosts": [
+   "api.swapcard.com",
+   "chat-api.swapcard.com",
+   "developer.swapcard.com",
+   "login.swapcard.com",
+   "studio-api.swapcard.com",
+   "app.swapcard.com",
+   "studio.swapcard.com",
+   "team.swapcard.com",
+   "img.swapcard.com",
+   "t.swapcard.com"
+  ]
+ },
+ {
+  "program": "Swiss Post",
+  "platform": "yeswehack",
+  "max_bounty": 5000,
+  "hosts": [
+   "account.post.ch",
+   "shop.post.ch",
+   "service.post.ch",
+   "billingonline.post.ch"
+  ]
+ },
+ {
+  "program": "Telenor Sweden Public Bug Bounty Program",
+  "platform": "yeswehack",
+  "max_bounty": 6000,
+  "hosts": [
+   "telenor.se",
+   "vimla.se",
+   "ownit.se"
+  ]
+ },
+ {
+  "program": "VFS Global Bug Bounty Program",
+  "platform": "yeswehack",
+  "max_bounty": 1500,
+  "hosts": [
+   "www.vfsvisaonline.com",
+   "biometservices.com",
+   "agents.tasheer.com",
+   "equatorialguinea-evisa.com",
+   "online.srilankaevisa.lk",
+   "vfs.mioot.com",
+   "vfseu.mioot.com",
+   "indonesiavoa.vfsevisa.id",
+   "connect.tasheer.com",
+   "cicforms.mioot.com",
+   "vfsforms.mioot.com",
+   "mohesr.vfsglobal.com"
+  ]
+ },
+ {
+  "program": "VINCI SA - Public program",
+  "platform": "yeswehack",
+  "max_bounty": 3000,
+  "hosts": [
+   "www.vinci.com",
+   "leonard.vinci.com",
+   "castor.vinci.com",
+   "survey.vinci.com",
+   "www.fondation-vinci.com",
+   "www.lab-recherche-environnement.org",
+   "www.vinci-vie.fr",
+   "www.trajeoh.com",
+   "actionnaires.vinci.com",
+   "emag.vinci.com",
+   "boost.vinci.com",
+   "jobs.vinci.com"
+  ]
+ },
+ {
+  "program": "YesWeHack",
+  "platform": "yeswehack",
+  "max_bounty": 15000,
+  "hosts": [
+   "yeswehack.com",
+   "api.yeswehack.com",
+   "apps.yeswehack.com",
+   "www.yeswehack.com"
+  ]
+ },
+ {
+  "program": "YesWeHack Dojo",
+  "platform": "yeswehack",
+  "max_bounty": 0,
+  "hosts": [
+   "dojo-yeswehack.com"
+  ]
+ },
+ {
+  "program": "ZECIBLE PUBLIC BUG BOUNTY PROGRAM",
+  "platform": "yeswehack",
+  "max_bounty": 2000,
+  "hosts": [
+   "ywh.zcb.fr",
+   "ywh.comptage.zecible.fr",
+   "ywh.static.zecible.fr",
+   "ywh.fichiers.zecible.fr",
+   "ywh.mydata.zecible.fr",
+   "ywh.admin.zecible.fr",
+   "ywh.api.zecible.fr",
+   "ywh.dev.zecible.fr",
+   "ywh.crons.zecible.fr",
+   "ywh.routage.zecible.fr",
+   "ywh.update.zecible.fr",
+   "git.notebleue.pro"
+  ]
+ },
+ {
+  "program": "toom Baumarkt GmbH - Webshop",
+  "platform": "yeswehack",
+  "max_bounty": 3000,
+  "hosts": [
+   "toom.de",
+   "api.toom.de"
+  ]
+ },
+ {
+  "program": "1inch-business",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "api.1inch.com",
+   "business.1inch.com"
+  ]
+ },
+ {
+  "program": "1inch-infrastructure",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "1inch.com",
+   "api.1inch.com",
+   "blog.1inch.com",
+   "business.1inch.com"
+  ]
+ },
+ {
+  "program": "1inch-web",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "1inch.com",
+   "1inch.network",
+   "blog.1inch.com"
+  ]
+ },
+ {
+  "program": "amlbot-kyt-web",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "amlbot.com",
+   "api.amlbot.com"
+  ]
+ },
+ {
+  "program": "asphere-web",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "asphere.xyz",
+   "public-rpc.com"
+  ]
+ },
+ {
+  "program": "bingx-exchange",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "bingx.com",
+   "bingx.pro",
+   "blog.bingx.com",
+   "pre.bingx.com",
+   "qa.bingx.com",
+   "support.bingx.com",
+   "support.bingx.pro",
+   "uat.bingx.com"
+  ]
+ },
+ {
+  "program": "bitkan-web-and-mobile",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "bitkan.com"
+  ]
+ },
+ {
+  "program": "bitunix-web",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "api.bitunix.com",
+   "fapi.bitunix.com",
+   "img.bitunix.com",
+   "img1.bitunix.com",
+   "openapidoc.bitunix.com",
+   "static.bitunix.com",
+   "trackfp.bitunix.com",
+   "wstream.bitunix.com"
+  ]
+ },
+ {
+  "program": "blockchain-dot-com",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "api.blockchain.info",
+   "blockchain.com",
+   "blog.blockchain.com",
+   "docs.blockchain.com",
+   "email-clicks.blockchain.com",
+   "institutional.blockchain.com",
+   "support.blockchain.com",
+   "ws.blockchain.info"
+  ]
+ },
+ {
+  "program": "cetus-web",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "cetus.zone"
+  ]
+ },
+ {
+  "program": "cex-dot-io-web-and-mobile",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "auth.cex.io",
+   "blog.cex.io",
+   "cex.io",
+   "earn.cex.io",
+   "profile.cex.io",
+   "status.cex.io",
+   "support.cex.io",
+   "trade.cex.io",
+   "university.cex.io",
+   "wallet.cex.io"
+  ]
+ },
+ {
+  "program": "citrea-web-and-apps",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "docs.citrea.xyz"
+  ]
+ },
+ {
+  "program": "flow-web",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "flow.com",
+   "onflow.org",
+   "store.flow.com"
+  ]
+ },
+ {
+  "program": "gmgn-web-and-mobile",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "gmgn.ai"
+  ]
+ },
+ {
+  "program": "levex-web-and-mobile",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "levex.com"
+  ]
+ },
+ {
+  "program": "multipli-web",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "blog.multipli.fi",
+   "multipli.fi",
+   "status.multipli.fi",
+   "testnet.multipli.fi"
+  ]
+ },
+ {
+  "program": "nado-web",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "app.nado.xyz",
+   "testnet.nado.xyz"
+  ]
+ },
+ {
+  "program": "nonkyc-dot-io",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "nonkyc.io"
+  ]
+ },
+ {
+  "program": "ofza-web",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "ofza.com"
+  ]
+ },
+ {
+  "program": "phemex-web-and-mobile",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "phemex.com"
+  ]
+ },
+ {
+  "program": "poloniex-web-and-api",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "api.poloniex.com",
+   "api2.poloniex.com",
+   "tms.polo-static.com",
+   "v3.polo-static.com",
+   "wgc.polo-static.com"
+  ]
+ },
+ {
+  "program": "pumb-web",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "pumb.ua"
+  ]
+ },
+ {
+  "program": "ston-dot-fi-dex-smart-contracts-v2",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "ston.fi"
+  ]
+ },
+ {
+  "program": "tothemoon-web",
+  "platform": "hackenproof",
+  "max_bounty": 0,
+  "hosts": [
+   "blog.tothemoon.com",
+   "dev.tothemoon.com",
+   "staging.tothemoon.com",
+   "tothemoon.com"
+  ]
+ },
+ {
+  "program": "BYDFi",
+  "platform": "bugex",
+  "max_bounty": 0,
+  "hosts": [
+   "www.bydfi.com"
+  ]
+ },
+ {
+  "program": "CoinTR",
+  "platform": "bugex",
+  "max_bounty": 0,
+  "hosts": [
+   "www.cointr.com"
+  ]
+ },
+ {
+  "program": "Cobo",
+  "platform": "bugex",
+  "max_bounty": 0,
+  "hosts": [
+   "www.cobo.com"
+  ]
+ },
+ {
+  "program": "HashKey Exchange",
+  "platform": "bugex",
+  "max_bounty": 0,
+  "hosts": [
+   "www.hashkey.com"
+  ]
+ },
+ {
+  "program": "Ourbit",
+  "platform": "bugex",
+  "max_bounty": 0,
+  "hosts": [
+   "www.ourbit.com"
+  ]
+ },
+ {
+  "program": "Mexc",
+  "platform": "bugex",
+  "max_bounty": 0,
+  "hosts": [
+   "www.mexc.com"
+  ]
+ },
+ {
+  "program": "Bitget",
+  "platform": "bugex",
+  "max_bounty": 0,
+  "hosts": [
+   "www.bitget.com"
+  ]
+ }
+]
