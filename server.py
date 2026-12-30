@@ -46,6 +46,89 @@ BUGEX_PROGRAMS = [
 ]
 
 _last_req = [0.0]
+AUTOSTATE = {"running": False, "progress": [], "started": None, "done": 0, "total": 0}
+
+
+def _registrable(host):
+    parts = host.rstrip(".").split(".")
+    if len(parts) <= 2:
+        return ".".join(parts[-2:])
+    if parts[-2] in ("co", "gouv", "com", "org") and parts[-1] in ("uk", "fr", "tr", "au", "za"):
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:])
+
+
+def build_registry():
+    """Alle Orgs: Inventare (Intigriti+YesWeHack-Fläche) + Crypto-Hosts + BugEx + extra-orgs.json."""
+    hosts_by_org = {}
+    for base in ("/workspace/targets/recon", "/workspace/targets/recon/crypto"):
+        if not os.path.isdir(base):
+            continue
+        for f in sorted(os.listdir(base)):
+            if not (f.startswith("inv-") and f.endswith(".txt")):
+                continue
+            for l in open(os.path.join(base, f)):
+                h = l.strip()
+                if h and "." in h:
+                    hosts_by_org.setdefault(_registrable(h), set()).add(h)
+    if os.path.exists("/workspace/targets/recon/crypto-hosts.txt"):
+        for l in open("/workspace/targets/recon/crypto-hosts.txt"):
+            h = l.strip()
+            if h:
+                hosts_by_org.setdefault(_registrable(h), set()).add(h)
+    extra = os.path.join(WERKBANK, "extra-orgs.json")
+    if os.path.exists(extra):
+        for org, hosts in json.load(open(extra)).items():
+            hosts_by_org.setdefault(org, set()).update(hosts)
+    orgs = [{"org": o, "hosts": sorted(hs), "source": "inventar"} for o, hs in sorted(hosts_by_org.items())]
+    seen = {o["org"] for o in orgs}
+    for p in BUGEX_PROGRAMS:
+        if p["domain"] not in seen:
+            orgs.append({"org": p["domain"], "hosts": ["www." + p["domain"], "api." + p["domain"]], "source": "bugex"})
+    return orgs
+
+
+_SOURCES_JS = [
+    re.compile(r"location\.search|URLSearchParams|getQueryParam|getQueryVariable|parseQueryString", re.I),
+    re.compile(r"location\.hash|window\.name\s*[=|]|document\.referrer|postMessage", re.I),
+]
+_SINKS_JS = [
+    re.compile(r"\.innerHTML\s*[+]?=|insertAdjacentHTML\(|document\.write\(", re.I),
+    re.compile(r"location\.(?:href|replace|assign)\s*=|window\.open\(", re.I),
+    re.compile(r"\beval\(|new Function\(", re.I),
+    re.compile(r"localStorage\.setItem\([^)]*(?:token|auth|session)", re.I),
+    re.compile(r"\.src\s*=\s*[^;]{0,60}(?:param|query|search)", re.I),
+]
+_KETTE_ID = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]{2,30}")
+
+
+def chain_analysis(text):
+    """KI-Ketten: Quelle (URL-Param/postMessage/referrer) verketten mit Senke im selben File."""
+    lines = text.splitlines()
+    src_hits, sink_hits = [], []
+    for i, ln in enumerate(lines):
+        if any(rx.search(ln) for rx in _SOURCES_JS):
+            src_hits.append((i, ln))
+        for j, rx in enumerate(_SINKS_JS):
+            if rx.search(ln):
+                sink_hits.append((i, ln, j))
+    chains = []
+    for i, sln, j in sink_hits[:200]:
+        sink_ids = set(_KETTE_ID.findall(sln[:400]))
+        for k, srcln in src_hits[:200]:
+            if not (-40 <= i - k <= 40):
+                continue
+            shared = sink_ids & set(_KETTE_ID.findall(srcln[:400]))
+            shared -= {"var", "let", "const", "function", "return", "this", "window", "document"}
+            if shared:
+                chains.append({
+                    "sink_line": i + 1, "source_line": k + 1,
+                    "sink": sln[:160], "source": srcln[:120],
+                    "shared_ids": sorted(shared)[:6],
+                    "owasp": ["A03-XSS", "A01-Redirect", "A03-CodeExec", "A09-Storage", "A03-ScriptSrc"][j],
+                })
+                break
+    return chains
 
 
 def throttle():
@@ -175,6 +258,62 @@ def ig_programs():
     return {"count": len(out), "programs": out}
 
 
+def scan_org(org, slug=None, max_bundles=6):
+    """Eine Org: Homepage -> Bundles -> Sink-Scan + Ketten. Nur read-only GETs."""
+    slug = slug or ("auto-" + re.sub(r"[^a-z0-9-]", "-", org["org"].lower()))
+    case_dir = os.path.join(CASES, slug)
+    os.makedirs(case_dir, exist_ok=True)
+    result = {"org": org["org"], "bundles": 0, "findings": [], "chains": [], "errors": []}
+    for host in org["hosts"]:
+        if result["bundles"] >= max_bundles:
+            break
+        try:
+            path, body, _ = fetch_bundle(f"https://{host}/", slug)
+        except Exception as e:
+            result["errors"].append(f"{host}: {str(e)[:80]}")
+            continue
+        if len(body) < 500 or b"<" not in body[:2000]:
+            continue
+        refs = set(re.findall(r'(?:src|href)="([^"]+\.js[^"]*)"', body.decode("utf-8", errors="replace")))
+        picked = []
+        for r in sorted(refs):
+            if re.search(r"gtm|analytics|cookie|consent|recaptcha|sentry|jquery|youtube|facebook", r, re.I):
+                continue
+            url = r if r.startswith("http") else f"https://{host}/{r.lstrip('/')}"
+            picked.append(url)
+        for u in picked[: max_bundles - result["bundles"]]:
+            try:
+                p2, b2, _ = fetch_bundle(u, slug)
+                result["findings"].extend(scan_bytes(p2, b2))
+                result["chains"].extend(chain_analysis(b2.decode("utf-8", errors="replace")))
+                result["bundles"] += 1
+            except Exception as e:
+                result["errors"].append(f"{u[:60]}: {str(e)[:60]}")
+    with open(os.path.join(case_dir, "scan.json"), "w", encoding="utf-8") as f:
+        json.dump(result, f, ensure_ascii=False, indent=1)
+    return result
+
+
+def auto_scan_loop():
+    """Alle Orgs, sequenziell, niedrige Rate (throttle gilt pro fetch)."""
+    try:
+        orgs = build_registry()
+        AUTOSTATE.update(running=True, total=len(orgs), done=0, progress=[], started=datetime.now(timezone.utc).isoformat())
+        for org in orgs:
+            r = scan_org(org)
+            AUTOSTATE["progress"].append({"org": r["org"], "bundles": r["bundles"], "findings": len(r["findings"]), "chains": len(r["chains"])})
+            AUTOSTATE["done"] += 1
+            flag = ""
+            if r["chains"]:
+                flag = "  <<< KETTEN!"
+            print(f"[auto] {r['org']}: {r['bundles']} Bundles, {len(r['findings'])} Senken, {len(r['chains'])} Ketten{flag}", flush=True)
+    except Exception as e:
+        AUTOSTATE["progress"].append({"org": "FATAL", "error": str(e)[:200]})
+    finally:
+        AUTOSTATE["running"] = False
+        AUTOSTATE["finished"] = datetime.now(timezone.utc).isoformat()
+
+
 PAGE = """<!doctype html><html lang="de"><head><meta charset="utf-8">
 <title>Werkbank-Scanner</title><style>
 body{font-family:ui-monospace,monospace;background:#111;color:#ddd;margin:2rem}
@@ -188,6 +327,11 @@ table{border-collapse:collapse;width:100%} td,th{border:1px solid #333;padding:.
 <h1>Werkbank-Scanner</h1>
 <p class="warn">Regelwerk: sinks.txt (10 Kategorien) &middot; 2 rps &middot; SHA256+Last-Modified-Logging &middot;
 Nur read-only GETs &middot; <b>Prior-Art-Check Pflicht vor jedem Report</b> &middot; Live-Beweis vor Einreichung.</p>
+<div class="card"><b>0) Auto-Scan: alle Orgs, niedrige Rate (1 rps), Werkbank-Muster + KI-Ketten</b>
+<p><button onclick="autoStart()">Auto-Scan starten</button>
+<button onclick="autoStatus()">Status</button>
+<button onclick="autoResults()">Ergebnisse (nur Treffer)</button></p>
+<div id="auto"></div></div>
 <div class="card"><b>1) Programmquellen</b>
 <p><button onclick="loadPrograms('intigriti')">Intigriti-Programme laden (API)</button>
 <button onclick="loadPrograms('bugex')">BugEx-Programme</button></p>
@@ -199,6 +343,10 @@ Nur read-only GETs &middot; <b>Prior-Art-Check Pflicht vor jedem Report</b> &mid
 <div id="results"></div></div>
 <div class="card"><b>Regelwissen</b><div id="regel"></div></div>
 <script>
+async function autoStart(){const r=await fetch('/api/autoscan/start');document.getElementById('auto').textContent=await r.text();poll()}
+async function autoStatus(){const r=await fetch('/api/autoscan/status');const j=await r.json();document.getElementById('auto').innerHTML='<pre>'+j.done+'/'+j.total+' Orgs'+(j.running?' (läuft)':' (fertig)')+'</pre><pre style="font-size:.7rem;max-height:300px;overflow:auto">'+j.progress.map(p=>p.org+': '+p.bundles+' Bundles, '+p.findings+' Senken, '+p.chains+' Ketten'+(p.chains?' <<<':'')).join('\\n')+'</pre>';if(j.running)setTimeout(poll,5000)}
+async function autoResults(){const r=await fetch('/api/autoscan/results');const j=await r.json();document.getElementById('auto').innerHTML='<p>'+j.orgs_mit_treffern+' Org(s) mit Treffern</p><pre style="font-size:.7rem">'+JSON.stringify(j.hits,null,1)+'</pre>'}
+function poll(){setTimeout(autoStatus,5000)}
 async function loadPrograms(src){
   const r=await fetch('/api/programs?source='+src);const j=await r.json();
   const el=document.getElementById('programs');
@@ -233,6 +381,29 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/" or self.path.startswith("/index"):
             self._send(200, PAGE.encode(), "text/html; charset=utf-8")
+        elif self.path.startswith("/api/autoscan/start"):
+            if AUTOSTATE["running"]:
+                self._send(200, json.dumps({"status": "läuft bereits", **{k: AUTOSTATE[k] for k in ("done", "total")}}).encode())
+                return
+            import threading
+            threading.Thread(target=auto_scan_loop, daemon=True).start()
+            self._send(200, b'{"status":"gestartet"}')
+        elif self.path.startswith("/api/autoscan/status"):
+            self._send(200, json.dumps(AUTOSTATE).encode())
+        elif self.path.startswith("/api/autoscan/results"):
+            hits = []
+            base = CASES
+            if os.path.isdir(base):
+                for d in sorted(os.listdir(base)):
+                    p = os.path.join(base, d, "scan.json")
+                    if os.path.exists(p):
+                        try:
+                            r = json.load(open(p))
+                            if r.get("chains") or r.get("findings"):
+                                hits.append({"slug": d, "org": r.get("org"), "findings": len(r.get("findings", [])), "chains": r.get("chains", [])[:5]})
+                        except Exception:
+                            pass
+            self._send(200, json.dumps({"orgs_mit_treffern": len(hits), "hits": hits}).encode())
         elif self.path.startswith("/api/regelwissen"):
             self._send(200, json.dumps(load_regelwissen()).encode())
         elif self.path.startswith("/api/programs"):
@@ -270,6 +441,16 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    srv = None
+    for try_port in range(PORT, PORT + 12):
+        try:
+            srv = ThreadingHTTPServer(("127.0.0.1", try_port), Handler)
+            srv.daemon_threads = True
+            PORT = try_port
+            break
+        except OSError:
+            continue
+    if srv is None:
+        raise SystemExit(f"kein freier Port in {PORT}..{PORT + 11}")
     print(f"Werkbank-Scanner auf http://127.0.0.1:{PORT} (loopback-only, Regelwerk: {WERKBANK})", flush=True)
     srv.serve_forever()
