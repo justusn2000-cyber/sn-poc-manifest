@@ -30,3 +30,16 @@ Output: terminal log + `deepscan_results.json` (bundles with SHA256, Last-Modifi
 ## Dependencies
 
 Python 3.8+ and curl. Nothing else.
+
+## Web Dashboard (localhost only)
+
+```bash
+python3 deepscan/deepscan_web.py
+# open http://127.0.0.1:8791
+```
+
+- Live dashboard: programs, hosts, bundles (SHA256 + Last-Modified), sinks, taint chains, scrolling log
+- Start/Stop per button, single-program or full YesWeHack run
+- BugEx: paste hosts JSON into the dashboard textarea
+- Results downloadable as JSON from the UI
+- Server binds to 127.0.0.1 only - no external access
