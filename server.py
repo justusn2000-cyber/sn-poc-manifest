@@ -45,7 +45,21 @@ BUGEX_PROGRAMS = [
     {"name": "Bitget", "domain": "bitget.com"},
 ]
 
+import threading
+from collections import deque
+
 _last_req = [0.0]
+EVENTS = deque(maxlen=400)
+EV_LOCK = threading.Lock()
+EV_ID = [0]
+
+
+def event(msg, kind="info"):
+    with EV_LOCK:
+        EV_ID[0] += 1
+        EVENTS.append({"id": EV_ID[0], "ts": datetime.now(timezone.utc).strftime("%H:%M:%S"), "kind": kind, "msg": msg})
+
+
 AUTOSTATE = {"running": False, "progress": [], "started": None, "done": 0, "total": 0}
 
 
@@ -184,6 +198,7 @@ def http_get(url, headers=None, timeout=20):
 
 def fetch_bundle(url, slug):
     """fetch-bundle-Regel: Bundle laden + SHA256 + Last-Modified loggen."""
+    event(f"GET {url}", "fetch")
     body, hdrs = http_get(url)
     sha = hashlib.sha256(body).hexdigest()
     lm = hdrs.get("Last-Modified", "")
@@ -273,9 +288,18 @@ def scan_org(org, slug=None, max_bundles=6):
         for u in picked[: max_bundles - result["bundles"]]:
             try:
                 p2, b2, _ = fetch_bundle(u, slug)
-                result["findings"].extend(scan_bytes(p2, b2))
-                result["chains"].extend(chain_analysis(b2.decode("utf-8", errors="replace")))
+                f2 = scan_bytes(p2, b2)
+                c2 = chain_analysis(b2.decode("utf-8", errors="replace"))
+                result["findings"].extend(f2)
+                result["chains"].extend(c2)
                 result["bundles"] += 1
+                if f2:
+                    by = {}
+                    for x in f2:
+                        by[x["label"]] = by.get(x["label"], 0) + 1
+                    event(f"TREFFER {result['org']}: {', '.join(f'{k}×{v}' for k, v in by.items())}", "hit")
+                for ch in c2:
+                    event(f"KETTE {result['org']} [{ch['owasp']}] Quelle Z{ch['source_line']} → Senke Z{ch['sink_line']}: {ch['sink'][:70]}", "chain")
             except Exception as e:
                 result["errors"].append(f"{u[:60]}: {str(e)[:60]}")
     with open(os.path.join(case_dir, "scan.json"), "w", encoding="utf-8") as f:
@@ -288,13 +312,16 @@ def auto_scan_loop():
     try:
         orgs = build_registry()
         AUTOSTATE.update(running=True, total=len(orgs), done=0, progress=[], started=datetime.now(timezone.utc).isoformat())
+        event(f"AUTO-SCAN gestartet: {len(orgs)} Programme, 1 rps", "start")
         for org in orgs:
+            event(f"→ Programm: {org['org']} ({org['platform']}, {len(org['hosts'])} Hosts)", "org")
             r = scan_org(org)
             AUTOSTATE["progress"].append({"org": r["org"], "bundles": r["bundles"], "findings": len(r["findings"]), "chains": len(r["chains"])})
             AUTOSTATE["done"] += 1
             flag = ""
             if r["chains"]:
                 flag = "  <<< KETTEN!"
+            event(f"✓ {r['org']}: {r['bundles']} Bundles, {len(r['findings'])} Senken, {len(r['chains'])} Ketten{flag}", "done" if not flag else "chain")
             print(f"[auto] {r['org']}: {r['bundles']} Bundles, {len(r['findings'])} Senken, {len(r['chains'])} Ketten{flag}", flush=True)
     except Exception as e:
         AUTOSTATE["progress"].append({"org": "FATAL", "error": str(e)[:200]})
@@ -312,10 +339,16 @@ button{cursor:pointer} button:hover{background:#333}
 table{border-collapse:collapse;width:100%} td,th{border:1px solid #333;padding:.3rem .5rem;text-align:left;font-size:.85rem}
 .tag{padding:.1rem .4rem;border-radius:3px;background:#433} .hi{background:#633}
 .warn{color:#fa0;font-size:.85rem}
+#term{background:#000;border:1px solid #333;border-radius:6px;padding:.6rem;height:340px;overflow-y:auto;font-size:.78rem;line-height:1.35}
+#term .fetch{color:#8c8} #term .org{color:#7cf;font-weight:bold} #term .done{color:#aaa}
+#term .hit,#term .chain{color:#fff;background:#c22;padding:0 .25rem;border-radius:2px;animation:flash 1.2s ease-out}
+#term .start{color:#fd0} @keyframes flash{0%{background:#f00;box-shadow:0 0 12px #f00}100%{background:#c22}}
 </style></head><body>
 <h1>Werkbank-Scanner</h1>
 <p class="warn">Regelwerk: sinks.txt (10 Kategorien) &middot; 2 rps &middot; SHA256+Last-Modified-Logging &middot;
 Nur read-only GETs &middot; <b>Prior-Art-Check Pflicht vor jedem Report</b> &middot; Live-Beweis vor Einreichung.</p>
+<div class="card"><b>LIVE-TERMINAL</b> <span id="termstate"></span>
+<div id="term"></div></div>
 <div class="card"><b>0) Auto-Scan: alle Orgs, niedrige Rate (1 rps), Werkbank-Muster + KI-Ketten</b>
 <p><button onclick="autoStart()">Auto-Scan starten</button>
 <button onclick="autoStatus()">Status</button>
@@ -332,6 +365,23 @@ Nur read-only GETs &middot; <b>Prior-Art-Check Pflicht vor jedem Report</b> &mid
 <div id="results"></div></div>
 <div class="card"><b>Regelwissen</b><div id="regel"></div></div>
 <script>
+let lastEv=0, termLines=0;
+async function termPoll(){
+  try{
+    const r=await fetch('/api/events?since='+lastEv); const j=await r.json(); lastEv=j.last;
+    const t=document.getElementById('term');
+    for(const e of j.events){
+      const d=document.createElement('div'); d.className='line '+e.kind;
+      d.textContent=e.ts+'  '+e.msg; t.appendChild(d); termLines++;
+      if(e.kind==='hit'||e.kind==='chain'){const st=document.getElementById('termstate'); st.textContent='⚡ TREFFER'; st.style.color='#f33'; setTimeout(()=>{st.textContent='';},1500);}
+    }
+    while(termLines>350){t.removeChild(t.firstChild);termLines--;}
+    t.scrollTop=t.scrollHeight;
+  }catch(e){}
+  setTimeout(termPoll,1500);
+}
+termPoll();
+setInterval(async()=>{const r=await fetch('/api/autoscan/status');const j=await r.json();document.getElementById('termstate').textContent=j.running?('läuft: '+j.done+'/'+j.total):('fertig: '+j.done+'/'+j.total);},4000);
 async function autoStart(){const r=await fetch('/api/autoscan/start');document.getElementById('auto').textContent=await r.text();poll()}
 async function autoStatus(){const r=await fetch('/api/autoscan/status');const j=await r.json();document.getElementById('auto').innerHTML='<pre>'+j.done+'/'+j.total+' Orgs'+(j.running?' (läuft)':' (fertig)')+'</pre><pre style="font-size:.7rem;max-height:300px;overflow:auto">'+j.progress.map(p=>p.org+': '+p.bundles+' Bundles, '+p.findings+' Senken, '+p.chains+' Ketten'+(p.chains?' <<<':'')).join('\\n')+'</pre>';if(j.running)setTimeout(poll,5000)}
 async function autoResults(){const r=await fetch('/api/autoscan/results');const j=await r.json();document.getElementById('auto').innerHTML='<p>'+j.orgs_mit_treffern+' Org(s) mit Treffern</p><pre style="font-size:.7rem">'+JSON.stringify(j.hits,null,1)+'</pre>'}
@@ -370,6 +420,16 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/" or self.path.startswith("/index"):
             self._send(200, PAGE.encode(), "text/html; charset=utf-8")
+        elif self.path.startswith("/api/events"):
+            since = 0
+            if "since=" in self.path:
+                try:
+                    since = int(self.path.split("since=")[1].split("&")[0])
+                except ValueError:
+                    pass
+            with EV_LOCK:
+                evs = [e for e in EVENTS if e["id"] > since][-120:]
+            self._send(200, json.dumps({"last": EV_ID[0], "events": evs}).encode())
         elif self.path.startswith("/api/autoscan/start"):
             if AUTOSTATE["running"]:
                 self._send(200, json.dumps({"status": "läuft bereits", **{k: AUTOSTATE[k] for k in ("done", "total")}}).encode())
