@@ -58,33 +58,22 @@ def _registrable(host):
     return ".".join(parts[-2:])
 
 
+ALL_PLATFORMS = "/workspace/targets/all-platforms.json"
+
+
 def build_registry():
-    """Alle Orgs: Inventare (Intigriti+YesWeHack-Fläche) + Crypto-Hosts + BugEx + extra-orgs.json."""
-    hosts_by_org = {}
-    for base in ("/workspace/targets/recon", "/workspace/targets/recon/crypto"):
-        if not os.path.isdir(base):
-            continue
-        for f in sorted(os.listdir(base)):
-            if not (f.startswith("inv-") and f.endswith(".txt")):
-                continue
-            for l in open(os.path.join(base, f)):
-                h = l.strip()
-                if h and "." in h:
-                    hosts_by_org.setdefault(_registrable(h), set()).add(h)
-    if os.path.exists("/workspace/targets/recon/crypto-hosts.txt"):
-        for l in open("/workspace/targets/recon/crypto-hosts.txt"):
-            h = l.strip()
-            if h:
-                hosts_by_org.setdefault(_registrable(h), set()).add(h)
-    extra = os.path.join(WERKBANK, "extra-orgs.json")
-    if os.path.exists(extra):
-        for org, hosts in json.load(open(extra)).items():
-            hosts_by_org.setdefault(org, set()).update(hosts)
-    orgs = [{"org": o, "hosts": sorted(hs), "source": "inventar"} for o, hs in sorted(hosts_by_org.items())]
-    seen = {o["org"] for o in orgs}
-    for p in BUGEX_PROGRAMS:
-        if p["domain"] not in seen:
-            orgs.append({"org": p["domain"], "hosts": ["www." + p["domain"], "api." + p["domain"]], "source": "bugex"})
+    """Alle Programme aller Plattformen aus all-platforms.json (echte Scopes)."""
+    orgs = []
+    if os.path.exists(ALL_PLATFORMS):
+        for p in json.load(open(ALL_PLATFORMS)):
+            slug = re.sub(r"[^a-z0-9-]+", "-", p["program"].lower())[:60].strip("-")
+            orgs.append({
+                "org": slug,
+                "program": p["program"],
+                "platform": p["platform"],
+                "max_bounty": p.get("max_bounty") or 0,
+                "hosts": p["hosts"][:12],
+            })
     return orgs
 
 
