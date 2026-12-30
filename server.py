@@ -100,8 +100,8 @@ def build_registry():
 
 
 _SOURCES_JS = [
-    re.compile(r"location\.search|URLSearchParams|getQueryParam|getQueryVariable|parseQueryString", re.I),
-    re.compile(r"location\.hash|window\.name\s*[=|]|document\.referrer|postMessage", re.I),
+    re.compile(r"location\.search|URLSearchParams|getQueryParam|getQueryVariable|parseQueryString|params\.get\(", re.I),
+    re.compile(r"location\.hash|document\.referrer|postMessage|window\.name\s*[=|]", re.I),
 ]
 _SINKS_JS = [
     re.compile(r"\.innerHTML\s*[+]?=|insertAdjacentHTML\(|document\.write\(", re.I),
@@ -111,10 +111,20 @@ _SINKS_JS = [
     re.compile(r"\.src\s*=\s*[^;]{0,60}(?:param|query|search)", re.I),
 ]
 _KETTE_ID = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]{2,30}")
+_STOPWORT = {
+    "var", "let", "const", "function", "return", "this", "window", "document", "self",
+    "value", "null", "length", "new", "void", "object", "promise", "error", "children",
+    "classname", "apply", "catch", "arguments", "defineproperty", "indexof", "type",
+    "name", "call", "next", "done", "true", "false", "undefined", "array", "string",
+    "parse", "stringify", "push", "slice", "prototype", "constructor", "bind", "then",
+    "undefined", "hasownproperty", "tostring", "typeof", "instanceof", "currentscript",
+    "turbopack", "globalthis", "require", "module", "exports", "default", "data",
+}
 
 
 def chain_analysis(text):
-    """KI-Ketten: Quelle (URL-Param/postMessage/referrer) verketten mit Senke im selben File."""
+    """KI-Ketten: NUR angreiferkontrollierte Quellen (URL-Params/Hash/Referrer/postMessage),
+    verkettet mit Senken im selben File über spezifische geteilte Bezeichner."""
     lines = text.splitlines()
     src_hits, sink_hits = [], []
     for i, ln in enumerate(lines):
@@ -130,7 +140,7 @@ def chain_analysis(text):
             if not (-40 <= i - k <= 40):
                 continue
             shared = sink_ids & set(_KETTE_ID.findall(srcln[:400]))
-            shared -= {"var", "let", "const", "function", "return", "this", "window", "document"}
+            shared = {w for w in shared if w.lower() not in _STOPWORT and not w.lower().startswith("location")}
             if shared:
                 chains.append({
                     "sink_line": i + 1, "source_line": k + 1,
@@ -429,6 +439,21 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/" or self.path.startswith("/index"):
             self._send(200, PAGE.encode(), "text/html; charset=utf-8")
+        elif self.path.startswith("/api/retriage"):
+            import glob
+            out = []
+            for case in sorted(glob.glob(os.path.join(CASES, "auto-*"))):
+                findings, chains = [], []
+                for b in glob.glob(os.path.join(case, "bundle-*.js")):
+                    body = open(b, "rb").read()
+                    findings.extend(scan_bytes(b, body))
+                    chains.extend(chain_analysis(body.decode("utf-8", errors="replace")))
+                with open(os.path.join(case, "scan.json"), "w", encoding="utf-8") as f:
+                    json.dump({"org": os.path.basename(case)[5:], "bundles": len(glob.glob(os.path.join(case, "bundle-*.js"))), "findings": findings, "chains": chains}, f, ensure_ascii=False, indent=1)
+                if chains or findings:
+                    out.append({"org": os.path.basename(case)[5:], "findings": len(findings), "chains": len(chains)})
+            event(f"RE-TRIAGE fertig: {len(out)} Programme mit Treffern (gescharte Heuristik v2)", "hit")
+            self._send(200, json.dumps({"programme_mit_treffern": len(out), "treffer": out}).encode())
         elif self.path.startswith("/api/events"):
             since = 0
             if "since=" in self.path:
