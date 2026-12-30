@@ -72,14 +72,18 @@ def _registrable(host):
     return ".".join(parts[-2:])
 
 
-ALL_PLATFORMS = "/workspace/targets/all-platforms.json"
+ALL_PLATFORMS_CANDIDATES = [
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "all-platforms.json"),
+    "/workspace/targets/all-platforms.json",
+]
 
 
 def build_registry():
     """Alle Programme aller Plattformen aus all-platforms.json (echte Scopes)."""
     orgs = []
-    if os.path.exists(ALL_PLATFORMS):
-        for p in json.load(open(ALL_PLATFORMS)):
+    ap_path = next((p for p in ALL_PLATFORMS_CANDIDATES if os.path.exists(p)), None)
+    if ap_path:
+        for p in json.load(open(ap_path)):
             slug = re.sub(r"[^a-z0-9-]+", "-", p["program"].lower())[:60].strip("-")
             orgs.append({
                 "org": slug,
@@ -88,6 +92,10 @@ def build_registry():
                 "max_bounty": p.get("max_bounty") or 0,
                 "hosts": p["hosts"][:12],
             })
+    else:
+        for p in BUGEX_PROGRAMS:
+            orgs.append({"org": re.sub(r"[^a-z0-9-]+", "-", p["name"].lower()), "program": p["name"],
+                         "platform": "bugex", "max_bounty": 0, "hosts": ["www." + p["domain"]]})
     return orgs
 
 
@@ -381,7 +389,8 @@ async function termPoll(){
   setTimeout(termPoll,1500);
 }
 termPoll();
-setInterval(async()=>{const r=await fetch('/api/autoscan/status');const j=await r.json();document.getElementById('termstate').textContent=j.running?('läuft: '+j.done+'/'+j.total):('fertig: '+j.done+'/'+j.total);},4000);
+let lastBadge = "";
+setInterval(async()=>{const r=await fetch('/api/autoscan/status');const j=await r.json();const txt=j.running?('läuft: '+j.done+'/'+j.total):('fertig: '+j.done+'/'+j.total);if(txt!==lastBadge){lastBadge=txt;document.getElementById('termstate').textContent=txt;}},4000);
 async function autoStart(){const r=await fetch('/api/autoscan/start');document.getElementById('auto').textContent=await r.text();poll()}
 async function autoStatus(){const r=await fetch('/api/autoscan/status');const j=await r.json();document.getElementById('auto').innerHTML='<pre>'+j.done+'/'+j.total+' Orgs'+(j.running?' (läuft)':' (fertig)')+'</pre><pre style="font-size:.7rem;max-height:300px;overflow:auto">'+j.progress.map(p=>p.org+': '+p.bundles+' Bundles, '+p.findings+' Senken, '+p.chains+' Ketten'+(p.chains?' <<<':'')).join('\\n')+'</pre>';if(j.running)setTimeout(poll,5000)}
 async function autoResults(){const r=await fetch('/api/autoscan/results');const j=await r.json();document.getElementById('auto').innerHTML='<p>'+j.orgs_mit_treffern+' Org(s) mit Treffern</p><pre style="font-size:.7rem">'+JSON.stringify(j.hits,null,1)+'</pre>'}
