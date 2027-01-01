@@ -191,6 +191,7 @@ def ywh_hosts(slug):
 
 def scan_worker(source, program, bugex_hosts):
     try:
+        hosts_map = bugex_hosts
         if source == "ywh":
             slugs = [program] if program else ywh_programs()
             S.msg(f"YesWeHack: {len(slugs)} Programme geladen")
@@ -234,13 +235,13 @@ th{background:#1b1b1b}.kette{color:#ffd479}.sink{color:#8ab4f8}.ok{color:#7ee787
 #stats{margin-top:12px}</style></head><body>
 <h1>DeepScan &mdash; YesWeHack + BugEx (read-only, 2 rps, localhost only)</h1>
 <div class="row">
-<select id="source"><option value="ywh">YesWeHack (alle Programme)</option><option value="bugex">BugEx (Hosts unten)</option></select>
+<select id="source"><option value="ywh">YesWeHack (alle Programme)</option><option value="bugex">BugEx (Hosts unten)</option><option value="intigriti">Intigriti (Hosts unten)</option></select>
 <input id="program" placeholder="optional: einzelner YWH-slug" style="background:#222;color:#cde;border:1px solid #444;padding:6px">
 <button onclick="start()">Scan starten</button>
 <button onclick="stop()">Stop</button>
 <button onclick="save()">Ergebnisse speichern (JSON)</button>
 </div>
-<textarea id="bugex" placeholder='BugEx-Hosts als JSON: {"bydfi":["https://www.bydfi.com"],"mexc":["https://www.mexc.com"]}'></textarea>
+<textarea id="bugex" placeholder='BugEx/Intigriti-Hosts als JSON: {"programm-slug":["https://www.firma.com"],"anderes":["https://app.firma2.com"]}'></textarea>
 <div id="stats"></div><div id="programs"></div><div id="log"></div>
 <script>
 async function poll(){const r=await fetch('/api/state');const s=await r.json();

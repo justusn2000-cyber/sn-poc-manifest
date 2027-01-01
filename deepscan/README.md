@@ -43,3 +43,14 @@ python3 deepscan/deepscan_web.py
 - BugEx: paste hosts JSON into the dashboard textarea
 - Results downloadable as JSON from the UI
 - Server binds to 127.0.0.1 only - no external access
+
+## Intigriti
+
+Intigriti keeps its program list behind researcher login (no public API). Export the
+in-scope domains of your Intigriti programs into `intigriti_hosts.json`
+(see `intigriti_hosts.example.json`) and run:
+
+```bash
+python3 deepscan.py --source intigriti --hosts intigriti_hosts.json
+# or via the dashboard: source "Intigriti", paste hosts JSON in the textarea
+```
