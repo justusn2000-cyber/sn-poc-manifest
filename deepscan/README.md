@@ -54,3 +54,7 @@ in-scope domains of your Intigriti programs into `intigriti_hosts.json`
 python3 deepscan.py --source intigriti --hosts intigriti_hosts.json
 # or via the dashboard: source "Intigriti", paste hosts JSON in the textarea
 ```
+
+Note: since the auto-pull integration, `--source intigriti` fetches all programs and
+in-scope URL targets automatically from the daily-updated
+`arkadiyt/bounty-targets-data` GitHub dataset; the hosts file is only the fallback.
