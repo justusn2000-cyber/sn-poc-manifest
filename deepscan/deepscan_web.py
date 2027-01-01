@@ -225,7 +225,9 @@ def scan_worker(source, program, bugex_hosts):
                     if S.stop: break
                     crawl_host(h)
         else:
-            for slug, hosts in bugex_hosts.items():
+            hosts_map = intigriti_programs_github() if source == "intigriti" else bugex_hosts
+            S.msg(f"{source}: {len(hosts_map)} Programme geladen")
+            for slug, hosts in hosts_map.items():
                 if S.stop: break
                 with S.lock: S.current = slug
                 S.msg(f"Programm {slug} ({len(hosts)} Hosts)")
