@@ -203,9 +203,9 @@ def ywh_hosts(slug, state):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--source", choices=["ywh", "bugex"], required=True)
+    ap.add_argument("--source", choices=["ywh", "bugex", "intigriti"], required=True)
     ap.add_argument("--program")
-    ap.add_argument("--hosts", help="bugex hosts json file")
+    ap.add_argument("--hosts", help="bugex/intigriti hosts json file")
     ap.add_argument("--out", default="deepscan_results.json")
     args = ap.parse_args()
     state = {"seen_hashes": set(), "bundles": [], "all_sinks": []}
@@ -219,6 +219,15 @@ def main():
             print(f"PROGRAMM {sl} ({len(hosts)} Hosts)", flush=True)
             programs[sl] = hosts
             for h in hosts[:12]:
+                crawl_host(h, state)
+    elif args.source == "intigriti":
+        hosts_map = json.load(open(args.hosts))
+        print(f"Intigriti: {len(hosts_map)} Programme", flush=True)
+        for slug, hosts in hosts_map.items():
+            print(f"PROGRAMM {slug} ({len(hosts)} Hosts)", flush=True)
+            programs[slug] = hosts
+            for h in hosts[:12]:
+                if not h.startswith("http"): h = "https://" + h
                 crawl_host(h, state)
     else:
         hosts_map = json.load(open(args.hosts))
