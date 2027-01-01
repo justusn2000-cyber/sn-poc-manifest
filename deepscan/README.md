@@ -58,3 +58,13 @@ python3 deepscan.py --source intigriti --hosts intigriti_hosts.json
 Note: since the auto-pull integration, `--source intigriti` fetches all programs and
 in-scope URL targets automatically from the daily-updated
 `arkadiyt/bounty-targets-data` GitHub dataset; the hosts file is only the fallback.
+
+## Coverage boost (sinks, subdomains, lazy chunks)
+
+- Extended sink set: jQuery DOM manipulation (append/prepend/after/before/replaceWith/wrap with HTML),
+  srcdoc, setAttribute src/href/srcdoc with variables, location.assign/replace/hostname,
+  importScripts, new Worker, document.cookie writes
+- Wildcard scopes (`*.domain`) are now enumerated via certificate-transparency logs (crt.sh,
+  capped at 40 subdomains per domain) and each discovered subdomain is crawled
+- Lazy chunks: JS URLs referenced inside fetched bundles (webpack runtime maps, dynamic
+  imports) are resolved and analyzed recursively (template-literal placeholders skipped)

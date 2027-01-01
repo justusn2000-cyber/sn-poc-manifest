@@ -33,6 +33,7 @@ def curl_get(url, max_bytes=8_000_000):
 UA = "Mozilla/5.0 (research; read-only; contact via platform)"
 RATE = 0.5  # 2 requests/sec
 _cache = {}
+lazy_seen = set()
 
 SOURCES = [
     re.compile(r'URLSearchParams\(\s*(?:window\.)?location\.(?:search|hash)'),
@@ -48,14 +49,22 @@ SINKS = [
     ("XSS", re.compile(r'document\.write(?:ln)?\s*\(')),
     ("XSS", re.compile(r'dangerouslySetInnerHTML')),
     ("XSS", re.compile(r'\$\([^)]{0,80}\)\.html\(')),
-    ("REDIRECT", re.compile(r'(?:window\.)?location\.href\s*=\s*[^"\'\s]')),
+    ("XSS", re.compile(r'\.(?:append|prepend|after|before|replaceWith|wrap|wrapAll|wrapInner)\s*\(\s*[`\'"]\s*<')),
+    ("XSS", re.compile(r'srcdoc\s*[=:]')),
+    ("XSS", re.compile(r'setAttribute\s*\(\s*["\'](?:srcdoc|href|src)["\']\s*,\s*[a-z$_]')),
+    ("REDIRECT", re.compile(r'(?:window\.)?location\.(?:href|assign|replace)\s*[=(]\s*[^"\'\s]')),
     ("REDIRECT", re.compile(r'window\.open\(\s*[a-z$_][\w$.]*\s*[,)]')),
+    ("REDIRECT", re.compile(r'location\.hostname\s*=')),
     ("CODEEXEC", re.compile(r'(?<![\w$.])eval\(')),
     ("CODEEXEC", re.compile(r'new\s+Function\(\s*[^"\')]')),
     ("CODEEXEC", re.compile(r'setTimeout\(\s*["\'`]')),
+    ("CODEEXEC", re.compile(r'importScripts\s*\(')),
+    ("CODEEXEC", re.compile(r'new\s+Worker\s*\(\s*[a-z$_]')),
     ("STORAGE", re.compile(r'(?:local|session)Storage\.setItem\(')),
+    ("STORAGE", re.compile(r'document\.cookie\s*=')),
     ("TOKENEXFIL", re.compile(r'(?:token|jwt|apikey|api_key|secret)[^;{}]{0,60}(?:fetch|sendBeacon|\.src\s*=)[^;]{0,80}https?://', re.I)),
 ]
+
 FP_PATTERNS = [
     re.compile(r'new Function\(\s*["\']return (?:this|globalThis)'),
     re.compile(r'setImmediate|clearImmediate|MessageChannel'),
@@ -66,6 +75,44 @@ FP_PATTERNS = [
     re.compile(r'dompurify|DOMPurify|sanitize(?:Position)?Html|createSanitizer'),
 ]
 LIB_HINTS = re.compile(r'(react-dom|react\.production|vue\.runtime|zone\.js|jquery[-.]\d|core-js|regenerator|polyfill|sentry|bootstrap\.bundle|swiper|moment\.js|dayjs)', re.I)
+
+def enum_subdomains(domain, cap=40):
+    subs = []
+    try:
+        d, _ = get("https://crt.sh/?q=%25." + domain + "&output=json", 3_000_000)
+        if d:
+            for c in json.loads(d):
+                for n in (c.get("name_value") or "").split("\n"):
+                    n = n.strip().lstrip("*.").lower()
+                    if n.endswith("." + domain) and n not in subs:
+                        subs.append(n)
+    except Exception:
+        pass
+    return subs[:cap]
+
+LAZY_RE = re.compile(r'["\'`]([^"\'`\s]{4,220}\.js(?:\?[^"\'`\s]*)?)["\'`]')
+
+def extract_lazy_chunks(text, base_url, found):
+    out = []
+    for m in LAZY_RE.finditer(text):
+        if "${" in m.group(1): continue
+        u = urllib.parse.urljoin(base_url, m.group(1))
+        if u not in found and u not in _cache:
+            found.add(u)
+            out.append(u)
+    return out[:30]
+
+def expand_enum_hosts(hosts, msg=print):
+    out = []
+    for h in hosts:
+        if h.startswith("enum:"):
+            dom = h[5:]
+            subs = enum_subdomains(dom)
+            msg(f"CT-Log-Enumeration {dom}: {len(subs)} Subdomains")
+            out += ["https://" + x for x in subs]
+        else:
+            out.append(h)
+    return out
 
 def get(url, max_bytes=8_000_000):
     if url in _cache: return _cache[url]
@@ -137,6 +184,9 @@ def analyze(js_url, data, state):
                 break
         state["all_sinks"].append(s)
     state["bundles"].append(bundle)
+    for lu in extract_lazy_chunks(text, js_url, lazy_seen):
+        ld, _ = get(lu)
+        if ld: analyze(lu, ld, state)
     tainted = [s for s in bundle["sinks"] if s.get("taint")]
     if bundle["sinks"]:
         print(f"    SINKS: {len(bundle['sinks'])} (taint: {len(tainted)})", flush=True)
@@ -200,8 +250,11 @@ def intigriti_programs_github():
             v = t.get("endpoint") or ""
             if "<" in v or ">" in v or " " in v or not v: continue
             if not v.startswith("http"): v = "https://" + v
-            if "*" in v: v = v.replace("*.", "").replace("*", "www")
-            if "." not in urllib.parse.urlparse(v).netloc: continue
+            if "*" in v:
+                bd = v.split("*")[-1].lstrip(".").split("/")[0]
+                dom = urllib.parse.urlparse(v if v.startswith("http") else "https://" + v).netloc
+                v = "enum:" + (bd if "." in bd else dom)
+            if "." not in urllib.parse.urlparse(v).netloc and not v.startswith("enum:"): continue
             hosts.append(v)
         if hosts: out[p.get("name") or p.get("handle")] = hosts
     return out
@@ -215,8 +268,11 @@ def ywh_hosts(slug, state):
         if sc.get("scope_type") in ("web-application", "web-app", "url") and sc.get("scope") and "." in sc["scope"]:
             v = sc["scope"]
             if not v.startswith("http"): v = "https://" + v
-            if "*" in v: v = v.replace("*.", "").replace("*", "www")
-            if "." not in urllib.parse.urlparse(v).netloc: continue
+            if "*" in v:
+                bd = v.split("*")[-1].lstrip(".").split("/")[0]
+                dom = urllib.parse.urlparse(v if v.startswith("http") else "https://" + v).netloc
+                v = "enum:" + (bd if "." in bd else dom)
+            if "." not in urllib.parse.urlparse(v).netloc and not v.startswith("enum:"): continue
             hosts.append(v)
     return hosts
 
@@ -237,7 +293,7 @@ def main():
             if not hosts: continue
             print(f"PROGRAMM {sl} ({len(hosts)} Hosts)", flush=True)
             programs[sl] = hosts
-            for h in hosts[:12]:
+            for h in expand_enum_hosts(hosts)[:12]:
                 crawl_host(h, state)
     elif args.source == "intigriti":
         hosts_map = intigriti_programs_github()
@@ -246,7 +302,7 @@ def main():
         for slug, hosts in hosts_map.items():
             print(f"PROGRAMM {slug} ({len(hosts)} Hosts)", flush=True)
             programs[slug] = hosts
-            for h in hosts[:12]:
+            for h in expand_enum_hosts(hosts)[:12]:
                 if not h.startswith("http"): h = "https://" + h
                 crawl_host(h, state)
     else:
@@ -254,7 +310,7 @@ def main():
         for slug, hosts in hosts_map.items():
             print(f"PROGRAMM {slug} ({len(hosts)} Hosts)", flush=True)
             programs[slug] = hosts
-            for h in hosts[:12]:
+            for h in expand_enum_hosts(hosts)[:12]:
                 if not h.startswith("http"): h = "https://" + h
                 crawl_host(h, state)
     out = {"programs": programs, "bundles": state["bundles"]}
