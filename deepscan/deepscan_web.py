@@ -177,6 +177,24 @@ def ywh_programs():
         page += 1
     return progs
 
+
+def intigriti_programs_github():
+    d, _ = get("https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/intigriti_data.json", 50_000_000)
+    if not d: return {}
+    out = {}
+    for p in json.loads(d):
+        hosts = []
+        for t in p.get("targets", {}).get("in_scope", []):
+            if t.get("type") != "url": continue
+            v = t.get("endpoint") or ""
+            if "<" in v or ">" in v or " " in v or not v: continue
+            if not v.startswith("http"): v = "https://" + v
+            if "*" in v: v = v.replace("*.", "").replace("*", "www")
+            if "." not in urllib.parse.urlparse(v).netloc: continue
+            hosts.append(v)
+        if hosts: out[p.get("name") or p.get("handle")] = hosts
+    return out
+
 def ywh_hosts(slug):
     d, _ = get(f"https://api.yeswehack.com/programs/{slug}")
     if not d: return []
@@ -186,6 +204,7 @@ def ywh_hosts(slug):
             v = sc["scope"]
             if not v.startswith("http"): v = "https://" + v
             if "*" in v: v = v.replace("*.", "").replace("*", "www")
+            if "." not in urllib.parse.urlparse(v).netloc: continue
             hosts.append(v)
     return hosts
 
@@ -235,7 +254,7 @@ th{background:#1b1b1b}.kette{color:#ffd479}.sink{color:#8ab4f8}.ok{color:#7ee787
 #stats{margin-top:12px}</style></head><body>
 <h1>DeepScan &mdash; YesWeHack + BugEx (read-only, 2 rps, localhost only)</h1>
 <div class="row">
-<select id="source"><option value="ywh">YesWeHack (alle Programme)</option><option value="bugex">BugEx (Hosts unten)</option><option value="intigriti">Intigriti (Hosts unten)</option></select>
+<select id="source"><option value="ywh">YesWeHack (alle Programme)</option><option value="bugex">BugEx (Hosts unten)</option><option value="intigriti">Intigriti (automatisch via GitHub)</option></select>
 <input id="program" placeholder="optional: einzelner YWH-slug" style="background:#222;color:#cde;border:1px solid #444;padding:6px">
 <button onclick="start()">Scan starten</button>
 <button onclick="stop()">Stop</button>

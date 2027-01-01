@@ -188,6 +188,24 @@ def ywh_programs():
         page += 1
     return progs
 
+
+def intigriti_programs_github():
+    d, _ = get("https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/intigriti_data.json", 50_000_000)
+    if not d: return {}
+    out = {}
+    for p in json.loads(d):
+        hosts = []
+        for t in p.get("targets", {}).get("in_scope", []):
+            if t.get("type") != "url": continue
+            v = t.get("endpoint") or ""
+            if "<" in v or ">" in v or " " in v or not v: continue
+            if not v.startswith("http"): v = "https://" + v
+            if "*" in v: v = v.replace("*.", "").replace("*", "www")
+            if "." not in urllib.parse.urlparse(v).netloc: continue
+            hosts.append(v)
+        if hosts: out[p.get("name") or p.get("handle")] = hosts
+    return out
+
 def ywh_hosts(slug, state):
     d, _ = get(f"https://api.yeswehack.com/programs/{slug}")
     if not d: return []
@@ -198,6 +216,7 @@ def ywh_hosts(slug, state):
             v = sc["scope"]
             if not v.startswith("http"): v = "https://" + v
             if "*" in v: v = v.replace("*.", "").replace("*", "www")
+            if "." not in urllib.parse.urlparse(v).netloc: continue
             hosts.append(v)
     return hosts
 
@@ -221,7 +240,8 @@ def main():
             for h in hosts[:12]:
                 crawl_host(h, state)
     elif args.source == "intigriti":
-        hosts_map = json.load(open(args.hosts))
+        hosts_map = intigriti_programs_github()
+        print(f"Intigriti (GitHub): {len(hosts_map)} Programme", flush=True)
         print(f"Intigriti: {len(hosts_map)} Programme", flush=True)
         for slug, hosts in hosts_map.items():
             print(f"PROGRAMM {slug} ({len(hosts)} Hosts)", flush=True)
